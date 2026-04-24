@@ -1,0 +1,177 @@
+<div class="space-y-6">
+  <div class="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <p class="text-xs font-black uppercase tracking-[0.3em] text-[#ff7a18]">
+        {{ tarefa.id ? 'Modo edicao' : 'Modo criacao' }}
+      </p>
+      <h2 class="mt-2 text-3xl font-black tracking-tight text-[#120c09]">{{ tituloFormulario }}</h2>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{{ descricaoFormulario }}</p>
+    </div>
+
+    <div class="grid gap-3 sm:min-w-[220px]">
+      <div class="rounded-[24px] border border-[#ffd5b3] bg-[#fff3e7] px-4 py-3">
+        <p class="text-xs font-black uppercase tracking-[0.22em] text-[#c45a13]">Status atual</p>
+        <p class="mt-2 text-lg font-black text-[#120c09]">{{ statusLabels[tarefa.status] }}</p>
+      </div>
+
+      <div class="rounded-[24px] border border-slate-200 bg-slate-50 px-4 py-3">
+        <p class="text-xs font-black uppercase tracking-[0.22em] text-slate-400">Anexos</p>
+        <p class="mt-2 text-lg font-black text-slate-800">{{ quantidadeAnexos }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="erro"
+    class="rounded-[24px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700"
+  >
+    {{ erro }}
+  </div>
+
+  <form (ngSubmit)="salvar()" class="space-y-6">
+    <div class="grid gap-6 xl:grid-cols-[1.35fr_0.85fr]">
+      <div class="space-y-5">
+        <div>
+          <label for="titulo" class="mb-2 block text-xs font-black uppercase tracking-[0.22em] text-slate-500">
+            Titulo *
+          </label>
+          <input
+            id="titulo"
+            name="titulo"
+            type="text"
+            class="w-full rounded-[24px] border border-slate-200 bg-[#fffaf6] px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#ff9a3d] focus:bg-white"
+            placeholder="Ex: Revisar experiencia Kanban no painel"
+            [(ngModel)]="tarefa.titulo"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="descricao" class="mb-2 block text-xs font-black uppercase tracking-[0.22em] text-slate-500">
+            Descricao
+          </label>
+          <textarea
+            id="descricao"
+            name="descricao"
+            rows="7"
+            class="w-full resize-none rounded-[24px] border border-slate-200 bg-[#fffaf6] px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition focus:border-[#ff9a3d] focus:bg-white"
+            placeholder="Descreva o contexto, os detalhes e o criterio de pronto."
+            [(ngModel)]="tarefa.descricao"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <label for="status" class="mb-2 block text-xs font-black uppercase tracking-[0.22em] text-slate-500">
+            Status
+          </label>
+          <select
+            id="status"
+            name="status"
+            class="w-full rounded-[24px] border border-slate-200 bg-[#fffaf6] px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#ff9a3d] focus:bg-white"
+            [(ngModel)]="tarefa.status"
+          >
+            <option *ngFor="let status of statusOptions" [value]="status">{{ statusLabels[status] }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            for="responsavel"
+            class="mb-2 block text-xs font-black uppercase tracking-[0.22em] text-slate-500"
+          >
+            Responsavel
+          </label>
+          <input
+            id="responsavel"
+            name="responsavel"
+            type="text"
+            class="w-full rounded-[24px] border border-slate-200 bg-[#fffaf6] px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#ff9a3d] focus:bg-white"
+            placeholder="Quem vai tocar essa entrega?"
+            [(ngModel)]="tarefa.responsavel"
+          />
+        </div>
+
+        <div>
+          <label
+            for="dataVencimento"
+            class="mb-2 block text-xs font-black uppercase tracking-[0.22em] text-slate-500"
+          >
+            Data de vencimento
+          </label>
+          <input
+            id="dataVencimento"
+            name="dataVencimento"
+            type="date"
+            class="w-full rounded-[24px] border border-slate-200 bg-[#fffaf6] px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#ff9a3d] focus:bg-white"
+            [(ngModel)]="tarefa.dataVencimento"
+          />
+        </div>
+
+        <div class="rounded-[28px] border border-dashed border-[#ffc28f] bg-[#fff7ef] p-4">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-sm font-black text-[#120c09]">Anexos do card</p>
+              <p class="mt-1 text-xs leading-5 text-slate-500">
+                Apenas os nomes dos arquivos sao persistidos neste desafio.
+              </p>
+            </div>
+
+            <label
+              class="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#120c09] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#2a1b14]"
+            >
+              Selecionar arquivos
+              <input type="file" multiple class="hidden" (change)="adicionarAnexos($event)" />
+            </label>
+          </div>
+
+          <div *ngIf="!tarefa.anexos.length" class="mt-4 rounded-[18px] bg-white px-3 py-3 text-sm text-slate-400">
+            Nenhum anexo informado ate agora.
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span
+              *ngFor="let anexo of tarefa.anexos"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-[0_10px_22px_rgba(15,23,42,0.06)] ring-1 ring-black/5"
+            >
+              {{ anexo }}
+              <button
+                type="button"
+                class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-rose-50 text-rose-600 transition hover:bg-rose-100"
+                (click)="removerAnexo(anexo)"
+              >
+                x
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="tarefa.dataCriacao"
+      class="rounded-[24px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500"
+    >
+      Card criado em {{ formatarData(tarefa.dataCriacao) }}
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
+      <button
+        type="button"
+        class="inline-flex items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-sm font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
+        (click)="cancelar()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#ff7a18] to-[#ff5a00] px-6 py-3 text-sm font-black text-white shadow-[0_16px_30px_rgba(255,106,0,0.22)] transition hover:translate-y-[-1px] disabled:cursor-not-allowed disabled:opacity-60"
+        [disabled]="salvando"
+      >
+        {{ salvando ? 'Salvando...' : tarefa.id ? 'Salvar alteracoes' : 'Criar tarefa' }}
+      </button>
+    </div>
+  </form>
+</div>

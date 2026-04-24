@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --taskfy-ink: #120c09;
+  --taskfy-orange: #ff7a18;
+  --taskfy-orange-soft: #ffb36c;
+  --taskfy-cream: #fff7ef;
+  --taskfy-shell: #0f0907;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 150, 61, 0.16), transparent 22%),
+    linear-gradient(180deg, #fffaf6 0%, #ffffff 40%, #fff7ef 100%);
+  color: var(--taskfy-ink);
+  font-family: "Trebuchet MS", "Aptos", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(255, 122, 24, 0.22);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 12, 9, 0.06);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, rgba(255, 154, 61, 0.95), rgba(255, 90, 0, 0.95));
+}
