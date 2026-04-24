@@ -62,7 +62,7 @@ namespace TaskAPI.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tarefas");
+                    b.ToTable("Tarefas", (string)null);
                 });
 #pragma warning restore 612, 618
         }
